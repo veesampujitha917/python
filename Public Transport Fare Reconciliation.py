@@ -1,46 +1,20 @@
+passengers = []
 
-def transport_fare_reconciliation():
-    fares = {
-        "adult": 30,
-        "student": 15,
-        "senior": 20,
-        "child": 10
-    }
+while True:
+    print("\n1. Add Passenger  2. View  3. Exit")
+    choice = int(input("Enter your choice: "))
+    if choice == 1:
+        name = input("Enter passenger name: ")
+        fare = int(input("Enter ticket fare: "))
+        paid = int(input("Enter amount paid: "))
+        balance = paid - fare
+        passengers.append([name, fare, paid, balance])
+        print("Remaining balance:", balance)
+    elif choice == 2:
+        for p in passengers:
+            print("Name:", p[0], "Fare:", p[1], "Paid:", p[2], "Balance:", p[3])
+    elif choice == 3:
+        break
+    else:
+        print("Invalid choice")
 
-    trips = [
-        ("Route A", "adult", 20, 600),
-        ("Route A", "student", 10, 150),
-        ("Route B", "senior", 8, 150),
-        ("Route B", "child", 12, 120),
-        ("Route C", "adult", 15, 420),
-    ]
-
-    total_expected = 0
-    total_collected = 0
-
-    for route, category, count, collected in trips:
-        expected = fares[category] * count
-        difference = collected - expected
-
-        total_expected += expected
-        total_collected += collected
-
-        print(f"\n{route} | {category} x {count}")
-        print("Expected:", expected)
-        print("Collected:", collected)
-        print("Difference:", difference)
-
-        if difference < 0:
-            print("Short collection")
-        elif difference > 0:
-            print("Excess collection")
-        else:
-            print("Reconciled")
-
-    print("\nTotal expected:", total_expected)
-    print("Total collected:", total_collected)
-    print("Overall difference:", total_collected - total_expected)
-
-
-if __name__ == "__main__":
-    transport_fare_reconciliation()
