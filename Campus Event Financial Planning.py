@@ -1,49 +1,20 @@
-balance = 5000.0
+expenses = []
+budget = int(input("Enter event budget: "))
 
 while True:
-    print("\n1. Check Balance")
-    print("2. Deposit")
-    print("3. Withdraw")
-    print("4. Exit")
-
-    try:
-        choice = int(input("Enter your choice: "))
-    except ValueError:
-        print("Invalid choice. Please enter a number from 1 to 4.")
-        continue
-
+    print("\n1. Add Expense  2. View Expenses  3. Exit")
+    choice = int(input("Enter choice: "))
     if choice == 1:
-        print("Balance =", balance)
-
+        item = input("Enter expense name: ")
+        amount = int(input("Enter amount: "))
+        expenses.append([item, amount])
+        print("Expense added!")
     elif choice == 2:
-        try:
-            amount = float(input("Enter deposit amount: "))
-        except ValueError:
-            print("Invalid amount. Please enter a valid number.")
-            continue
-
-        if amount > 0:
-            balance += amount
-            print("Deposit successful")
-        else:
-            print("Invalid amount")
-
+        total = 0
+        for e in expenses:
+            print(e[0], ":", e[1])
+            total += e[1]
+        print("Total Expense:", total)
+        print("Remaining Budget:", budget - total)
     elif choice == 3:
-        try:
-            amount = float(input("Enter withdrawal amount: "))
-        except ValueError:
-            print("Invalid amount. Please enter a valid number.")
-            continue
-
-        if amount > 0 and amount <= balance:
-            balance -= amount
-            print("Withdrawal successful")
-        else:
-            print("Invalid amount or insufficient balance")
-
-    elif choice == 4:
-        print("Thank you for using ATM")
         break
-
-    else:
-        print("Invalid choice")
